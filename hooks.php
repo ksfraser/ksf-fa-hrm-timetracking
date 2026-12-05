@@ -7,10 +7,12 @@ if (file_exists($autoload_path)) { require_once $autoload_path; }
 require_once __DIR__ . '/includes/common.inc';
 require_once __DIR__ . '/includes/events.inc';
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
-define('SS_ksf_FA_HRM_TimeTracking', 168 << 8);
-if (!defined('SA_TIMETRACK_VIEW')) {
-    define('SA_TIMETRACK_VIEW', SS_ksf_FA_HRM_TimeTracking | 1);
-    define('SA_TIMETRACK_MANAGE', SS_ksf_FA_HRM_TimeTracking | 2);
+if (!defined('SS_KSF_HRM')) {
+    define('SS_KSF_HRM', 117 << 8);
+}
+if (!defined('SA_KSF_HRM_TIMETRACK_VIEW')) {
+    define('SA_KSF_HRM_TIMETRACK_VIEW', SS_KSF_HRM | 38);
+    define('SA_KSF_HRM_TIMETRACK_MANAGE', SS_KSF_HRM | 39);
 }
 /**
  * @BABOK Related: BR-TT-001
@@ -36,9 +38,9 @@ class hooks_ksf_FA_HRM_TimeTracking extends hooks {
      * @BABOK Related: BR-TT-002
      */
     function install_access() {
-        $security_sections[SS_ksf_FA_HRM_TimeTracking] = _("Time Tracking Management");
-        $security_areas['SA_TIMETRACK_VIEW'] = array(SA_TIMETRACK_VIEW, _("View time tracking"));
-        $security_areas['SA_TIMETRACK_MANAGE'] = array(SA_TIMETRACK_MANAGE, _("Manage time tracking"));
+        $security_sections[SS_KSF_HRM] = _("Time Tracking Management");
+        $security_areas['SA_KSF_HRM_TIMETRACK_VIEW'] = array(SA_KSF_HRM_TIMETRACK_VIEW, _("View time tracking"));
+        $security_areas['SA_KSF_HRM_TIMETRACK_MANAGE'] = array(SA_KSF_HRM_TIMETRACK_MANAGE, _("Manage time tracking"));
         return array($security_areas, $security_sections);
     }
     /**
@@ -61,7 +63,7 @@ class hooks_ksf_FA_HRM_TimeTracking extends hooks {
      * @BABOK Related: BR-TT-001
      */
     public function getModuleConstants(&$data, $opts = null) {
-        $data['constants'] = array('SS_ksf_FA_HRM_TimeTracking' => SS_ksf_FA_HRM_TimeTracking, 'SA_TIMETRACK_VIEW' => SA_TIMETRACK_VIEW, 'SA_TIMETRACK_MANAGE' => SA_TIMETRACK_MANAGE);
+        $data['constants'] = array('SS_KSF_HRM' => SS_KSF_HRM, 'SA_KSF_HRM_TIMETRACK_VIEW' => SA_KSF_HRM_TIMETRACK_VIEW, 'SA_KSF_HRM_TIMETRACK_MANAGE' => SA_KSF_HRM_TIMETRACK_MANAGE);
         return true;
     }
     /**
