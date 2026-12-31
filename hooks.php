@@ -7,6 +7,7 @@ if (file_exists($autoload_path)) { require_once $autoload_path; }
 require_once __DIR__ . '/includes/common.inc';
 require_once __DIR__ . '/includes/events.inc';
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
+use ksfraser\FrontAccounting\Common\Traits\WorkflowHooksTrait;
 if (!defined('SS_KSF_HRM')) {
     define('SS_KSF_HRM', 117 << 8);
 }
@@ -20,12 +21,18 @@ if (!defined('SA_KSF_HRM_TIMETRACK_VIEW')) {
  * @BABOK Related: BR-TT-004
  */
 class hooks_ksf_FA_HRM_TimeTracking extends hooks {
+    use WorkflowHooksTrait;
     const RESPONDERS = array('RELATED_TO_FIELDS', 'TIMEENTRY_RESOLVE', 'TIMEENTRY_FIELDS', 'EVENTCODE_RESOLVE', 'EVENTCODE_FIELDS');
     var $module_name = 'ksf_FA_HRM_TimeTracking';
     var $version = '1.0.0';
+    function __construct() {
+        parent::__construct();
+        $this->registerWorkflowType('time_entry', 'ksf_fa_hrm_timetrack');
+    }
     /**
      * @BABOK Related: BR-TT-001
      * @BABOK Related: BR-TT-002
+     * @BABOK Related: BR-TT-004
      */
     function install_tabs($app) { }
     /**
@@ -188,6 +195,24 @@ class hooks_ksf_FA_HRM_TimeTracking extends hooks {
             'description' => _('Description'),
             'usage_instructions' => _('Usage Instructions'),
         );
+        return null;
+    }
+    public function time_entry_before_save(&$data, $opts = null) {
+        $payload = is_array($data) ? $data : array();
+        $this->fireWorkflowHook('time_entry', 'before_save', $payload);
+        return null;
+    }
+    public function time_entry_after_save(&$data, $opts = null) {
+        $payload = is_array($data) ? $data : array();
+        $this->fireWorkflowHook('time_entry', 'after_save', $payload);
+        return null;
+    }
+    public function time_entry_before_delete(&$data, $opts = null) {
+        $this->fireWorkflowHook('time_entry', 'before_delete', $data);
+        return null;
+    }
+    public function time_entry_after_delete(&$data, $opts = null) {
+        $this->fireWorkflowHook('time_entry', 'after_delete', $data);
         return null;
     }
 }
